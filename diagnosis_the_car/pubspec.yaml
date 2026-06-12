@@ -1,0 +1,35 @@
+name: diagnosis_the_car
+description: AI-powered engine sound analyzer
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP client — calls FastAPI backend
+  dio: ^5.4.3
+
+  # Needed by analyzing screen to fetch blob URLs on web
+  http: ^1.2.1
+
+  # Microphone recording (works on web + Android + iOS)
+  record: ^5.1.2
+
+  # File picker for "Upload Audio" button
+  file_picker: ^8.0.3
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
