@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Diagnosis The Car — Full Project
 
 ## Project Structure
@@ -139,3 +140,6 @@ For Android emulator change it to `http://10.0.2.2:8000`.
 - Install the **Flutter** and **Python** extensions in VS Code
 - Use **two VS Code windows** — one for backend, one for Flutter
 - In the backend window: set Python interpreter to `./venv` (Ctrl+Shift+P → "Select Interpreter")
+=======
+# car_engine_diagnosis
+>>>>>>> e4a11b5c11d6ecf5d38a85bb84ad8ae4a3228e53
