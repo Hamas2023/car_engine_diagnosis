@@ -1,145 +1,698 @@
-<<<<<<< HEAD
-# Diagnosis The Car — Full Project
+# 🚗 Diagnosis The Car — AI-Powered Engine Diagnosis
 
-## Project Structure
+An AI-powered car engine diagnostic system that analyzes **engine sounds** to identify potential vehicle problems. The system combines a **Flutter application**, **FastAPI backend**, **Celery background processing**, **Redis job management**, and a **CNN machine-learning model** to provide asynchronous engine-sound analysis.
+
+---
+
+## 📌 Overview
+
+**Diagnosis The Car** allows users to record an engine sound through a mobile/web application and submit the recording to an AI diagnostic engine.
+
+The system processes the audio asynchronously and returns the diagnostic result to the Flutter application.
+
+### Core Flow
+
+```text
+┌──────────────────────┐
+│     Flutter App      │
+│  Record Engine Sound │
+└──────────┬───────────┘
+           │
+           │ Audio Upload
+           ▼
+┌──────────────────────┐
+│     FastAPI API      │
+│      /analyze        │
+└──────────┬───────────┘
+           │
+           │ Create Job
+           ▼
+┌──────────────────────┐
+│        Redis         │
+│    Message Broker    │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│   Celery Worker      │
+│ Background Analysis  │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│      CNN Model       │
+│ car_diagnostics_cnn  │
+└──────────┬───────────┘
+           │
+           │ Diagnostic Result
+           ▼
+┌──────────────────────┐
+│     FastAPI API      │
+│   /results/{job_id}  │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│     Flutter App      │
+│ Display Diagnosis    │
+└──────────────────────┘
 ```
+
+---
+
+# ✨ Features
+
+* 🎙️ Record engine sounds directly from the application
+* 🤖 CNN-based engine sound classification
+* 📱 Flutter frontend
+* ⚡ FastAPI backend
+* 🔄 Asynchronous background processing with Celery
+* 📨 Redis message broker
+* 📊 Job-based analysis workflow
+* 🔍 Diagnostic result polling
+* 📜 Scan history
+* ❤️ Backend health monitoring
+* 🌐 Flutter Web support
+* 📱 Android emulator support
+* 🔌 REST API architecture
+* 🧩 Modular backend structure
+
+---
+
+# 🏗️ Project Architecture
+
+The project is divided into two major applications:
+
+```text
 full_project/
-├── diagnosis_the_car/     ← Flutter app
-└── engine_backend/        ← FastAPI + CNN backend
-    └── ml_model/
-        └── car_diagnostics_cnn.h5   ✅ Already placed here
+│
+├── diagnosis_the_car/
+│   └── Flutter Application
+│
+└── engine_backend/
+    │
+    ├── app/
+    │   ├── main.py
+    │   ├── workers/
+    │   │   └── celery_app.py
+    │   └── ...
+    │
+    ├── ml_model/
+    │   └── car_diagnostics_cnn.h5
+    │
+    ├── requirements.txt
+    └── ...
+```
+
+### Frontend
+
+```text
+Flutter
+   │
+   ├── Audio Recording
+   ├── API Communication
+   ├── Job Status Polling
+   ├── Diagnostic Results
+   └── Scan History
+```
+
+### Backend
+
+```text
+FastAPI
+   │
+   ├── REST API
+   ├── Audio Upload
+   ├── Job Creation
+   └── Result Retrieval
+          │
+          ▼
+       Redis
+          │
+          ▼
+       Celery
+          │
+          ▼
+      CNN Model
 ```
 
 ---
 
-## Prerequisites (install once)
+# 🧠 Machine Learning
 
-| Tool | Version | Download |
-|------|---------|---------|
-| Python | 3.11 (not 3.12) | https://www.python.org/downloads/ |
-| Flutter | 3.x | https://docs.flutter.dev/get-started/install |
-| Redis | latest | See below |
-| VS Code | latest | https://code.visualstudio.com |
+The diagnostic engine uses a **Convolutional Neural Network (CNN)** trained for engine-sound classification.
 
-### Redis install
-- **Windows**: Download from https://github.com/microsoftarchive/redis/releases → run `redis-server`
-- **Mac**: `brew install redis && brew services start redis`
-- **Linux**: `sudo apt install redis-server && sudo service redis start`
+The trained model is stored at:
+
+```text
+engine_backend/ml_model/car_diagnostics_cnn.h5
+```
+
+The backend loads the model and performs inference when a Celery task processes an uploaded engine recording.
+
+> **Note:** The model provides an AI-based classification and should be treated as a diagnostic assistance tool rather than a replacement for professional mechanical inspection.
 
 ---
 
-## STEP 1 — Backend Setup (engine_backend/)
+# 🛠️ Technology Stack
 
-Open VS Code → File → Open Folder → select `engine_backend/`
+## Frontend
 
-### 1a. Create virtual environment
+| Technology       | Purpose                          |
+| ---------------- | -------------------------------- |
+| Flutter          | Cross-platform application       |
+| Dart             | Application programming language |
+| REST API         | Backend communication            |
+| Chrome           | Web development/testing          |
+| Android Emulator | Mobile development/testing       |
+
+## Backend
+
+| Technology  | Purpose                     |
+| ----------- | --------------------------- |
+| Python 3.11 | Backend runtime             |
+| FastAPI     | REST API framework          |
+| Celery      | Background task processing  |
+| Redis       | Message broker/job queue    |
+| TensorFlow  | Machine-learning inference  |
+| CNN         | Engine-sound classification |
+| Uvicorn     | ASGI server                 |
+
+## Development
+
+| Tool    | Purpose                 |
+| ------- | ----------------------- |
+| VS Code | Development environment |
+| Git     | Version control         |
+| GitHub  | Source-code hosting     |
+| Pytest  | Backend testing         |
+
+---
+
+# ⚙️ Requirements
+
+Before running the project, install:
+
+* **Python 3.11**
+* **Flutter 3.x**
+* **Redis**
+* **VS Code**
+* **Git**
+
+> Python 3.11 is recommended for the current TensorFlow environment.
+
+---
+
+# 🚀 Installation & Setup
+
+## 1. Clone the Repository
+
 ```bash
-# In VS Code terminal (Ctrl+`)
-python -m venv venv
+git clone https://github.com/Hamas2023/car_engine_diagnosis.git
 
-# Activate it:
-# Windows:
+cd car_engine_diagnosis
+```
+
+---
+
+# 🔧 Backend Setup
+
+Navigate to the backend:
+
+```bash
+cd engine_backend
+```
+
+## Create Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+```bash
 venv\Scripts\activate
-# Mac/Linux:
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv venv
+```
+
+Activate:
+
+```bash
 source venv/bin/activate
 ```
 
-### 1b. Install dependencies
+---
+
+## Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-> **No GPU?** Open `requirements.txt` and swap:
-> - Comment out `tensorflow==2.16.1`
-> - Uncomment `# tensorflow-cpu==2.16.1`
-> CPU version is identical for inference, just lighter.
+---
 
-### 1c. Verify model is in place
-```
-engine_backend/ml_model/car_diagnostics_cnn.h5   ← must exist
-```
-The model is already included in this zip. ✅
+# 🧠 Verify the ML Model
 
-### 1d. Start Redis (separate terminal or background)
+Make sure the trained model exists:
+
+```text
+engine_backend/
+└── ml_model/
+    └── car_diagnostics_cnn.h5
+```
+
+If the model is missing, the backend will not be able to perform inference.
+
+---
+
+# 🔴 Start Redis
+
+Redis must be running before starting Celery.
+
+### Windows
+
+Start:
+
 ```bash
 redis-server
 ```
 
-### 1e. Start FastAPI (Terminal 1)
-```bash
-uvicorn app.main:app --reload --port 8000
-```
-Open http://localhost:8000/docs — you should see the Swagger page.
+### macOS
 
-### 1f. Start Celery worker (Terminal 2 — same venv activated)
 ```bash
-celery -A app.workers.celery_app worker --loglevel=info --pool=solo
+brew install redis
+brew services start redis
 ```
-`--pool=solo` is required on Windows. On Mac/Linux you can omit it.
+
+### Linux
+
+```bash
+sudo apt install redis-server
+sudo service redis start
+```
 
 ---
 
-## STEP 2 — Flutter App Setup (diagnosis_the_car/)
+# ⚡ Start FastAPI
 
-Open a NEW VS Code window → File → Open Folder → select `diagnosis_the_car/`
+From the `engine_backend` directory:
 
-### 2a. Install Flutter packages
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+The API will be available at:
+
+```text
+http://localhost:8000
+```
+
+### Swagger API Documentation
+
+Open:
+
+```text
+http://localhost:8000/docs
+```
+
+FastAPI automatically provides interactive API documentation.
+
+---
+
+# 🔄 Start Celery Worker
+
+Open another terminal.
+
+Activate the same virtual environment and navigate to:
+
+```text
+engine_backend/
+```
+
+Then run:
+
+### Windows
+
+```bash
+celery -A app.workers.celery_app worker --loglevel=info --pool=solo
+```
+
+### macOS / Linux
+
+```bash
+celery -A app.workers.celery_app worker --loglevel=info
+```
+
+### Why `--pool=solo` on Windows?
+
+Celery's multiprocessing behavior differs on Windows. The solo execution pool provides a simpler and more compatible worker configuration for local Windows development.
+
+---
+
+# 📱 Flutter Setup
+
+Open another terminal and navigate to:
+
+```bash
+cd diagnosis_the_car
+```
+
+Install Flutter dependencies:
+
 ```bash
 flutter pub get
 ```
 
-### 2b. Run on Chrome (recommended for development)
+---
+
+# 🌐 Run on Chrome
+
+For web development:
+
 ```bash
 flutter run -d chrome
 ```
 
-### 2c. Run on Android emulator
-The base URL in `lib/services/api_service.dart` is already set to `localhost:8000`.
-For Android emulator change it to `http://10.0.2.2:8000`.
+The application will communicate with:
+
+```text
+http://localhost:8000
+```
 
 ---
 
-## STEP 3 — Full Flow Test
-1. ✅ Redis running
-2. ✅ FastAPI running → http://localhost:8000/health returns `{"status":"ok"}`
-3. ✅ Celery worker running
-4. ✅ Flutter running in Chrome
-5. Tap mic → record engine sound → tap stop → wait for result
+# 📱 Run on Android Emulator
+
+For an Android emulator, `localhost` refers to the emulator itself rather than your development computer.
+
+Change the backend URL in:
+
+```text
+lib/services/api_service.dart
+```
+
+from:
+
+```text
+http://localhost:8000
+```
+
+to:
+
+```text
+http://10.0.2.2:8000
+```
+
+Then run:
+
+```bash
+flutter run
+```
 
 ---
 
-## Troubleshooting
+# 🔄 Complete System Workflow
 
-| Error | Cause | Fix |
-|-------|-------|-----|
-| `FileNotFoundError: car_diagnostics_cnn.h5` | Model not found | Check `engine_backend/ml_model/car_diagnostics_cnn.h5` exists |
-| `ModuleNotFoundError: tensorflow` | venv not activated | Run `venv\Scripts\activate` then retry |
-| `Cannot connect to Redis` | Redis not running | Start `redis-server` first |
-| `Upload failed: localhost:8000` | FastAPI not running | Run uvicorn command (Step 1e) |
-| Celery task stays `pending` | Celery worker not running | Run celery command (Step 1f) |
-| `pip install tensorflow fails` | Wrong Python version | Must use Python 3.11, not 3.12 |
-| CORS error in Chrome | — | Already handled; CORS is open |
-| Mic not working in Chrome | Browser blocked mic | Click the lock icon in Chrome → allow microphone |
-| Flutter web can't read file | blob URL issue | This is fixed in this version ✅ |
+Once all services are running:
+
+```text
+1. Start Redis
+       ↓
+2. Start FastAPI
+       ↓
+3. Start Celery Worker
+       ↓
+4. Start Flutter
+       ↓
+5. Record Engine Sound
+       ↓
+6. Upload Audio
+       ↓
+7. FastAPI Creates Job
+       ↓
+8. Celery Processes Job
+       ↓
+9. CNN Performs Inference
+       ↓
+10. Result Stored
+       ↓
+11. Flutter Polls Job
+       ↓
+12. Diagnostic Result Displayed
+```
 
 ---
 
-## API Endpoints
+# 🔌 API Endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | `/analyze` | Upload audio → returns `job_id` |
-| GET | `/results/{job_id}` | Poll for result (pending/processing/completed/failed) |
-| GET | `/history` | List past scans |
-| GET | `/health` | Health check |
+| Method | Endpoint            | Description                                    |
+| ------ | ------------------- | ---------------------------------------------- |
+| `POST` | `/analyze`          | Upload engine audio and create an analysis job |
+| `GET`  | `/results/{job_id}` | Retrieve the status/result of an analysis job  |
+| `GET`  | `/history`          | Retrieve previous scans                        |
+| `GET`  | `/health`           | Check backend health                           |
 
 ---
 
-## VS Code Tips
+# 🩺 Health Check
 
-- Install the **Flutter** and **Python** extensions in VS Code
-- Use **two VS Code windows** — one for backend, one for Flutter
-- In the backend window: set Python interpreter to `./venv` (Ctrl+Shift+P → "Select Interpreter")
-=======
-# car_engine_diagnosis
->>>>>>> e4a11b5c11d6ecf5d38a85bb84ad8ae4a3228e53
+After starting FastAPI, verify:
+
+```text
+GET /health
+```
+
+Expected response:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+---
+
+# 📊 Job Processing States
+
+An analysis job can move through the following states:
+
+```text
+PENDING
+   │
+   ▼
+PROCESSING
+   │
+   ├──────────────► FAILED
+   │
+   ▼
+COMPLETED
+```
+
+The Flutter application uses the `job_id` returned by `/analyze` to retrieve the processing status and final result.
+
+---
+
+# 🧪 Testing
+
+Run the backend test suite from the backend environment:
+
+```bash
+pytest -v
+```
+
+For a specific test:
+
+```bash
+pytest tests/<test_file>.py -v
+```
+
+---
+
+# 🐛 Troubleshooting
+
+| Problem                                     | Possible Cause              | Solution                          |
+| ------------------------------------------- | --------------------------- | --------------------------------- |
+| `FileNotFoundError: car_diagnostics_cnn.h5` | ML model missing            | Verify the model path             |
+| `ModuleNotFoundError: tensorflow`           | Wrong environment           | Activate the virtual environment  |
+| `Cannot connect to Redis`                   | Redis is not running        | Start `redis-server`              |
+| Upload fails                                | FastAPI is not running      | Start Uvicorn                     |
+| Job remains `PENDING`                       | Celery worker is stopped    | Start the Celery worker           |
+| TensorFlow installation fails               | Unsupported Python version  | Use Python 3.11                   |
+| CORS error in Chrome                        | Browser/API configuration   | Verify backend CORS configuration |
+| Microphone unavailable                      | Browser permission denied   | Allow microphone access in Chrome |
+| Android cannot reach API                    | Incorrect localhost address | Use `10.0.2.2:8000`               |
+
+---
+
+# 🔐 Security Notes
+
+Before deploying this project publicly:
+
+* Never commit `.env` files containing secrets.
+* Keep API keys and credentials outside the source code.
+* Add sensitive files to `.gitignore`.
+* Restrict CORS origins in production.
+* Use HTTPS in production.
+* Add authentication and authorization where required.
+* Validate uploaded audio files.
+* Apply upload-size limits.
+* Do not expose internal infrastructure publicly.
+* Use production-grade Redis configuration.
+* Store production configuration through environment variables.
+
+---
+
+# 🗂️ Recommended `.gitignore`
+
+Make sure your repository ignores development and sensitive files such as:
+
+```gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+```
+
+---
+
+# 🖥️ Development Environment
+
+The recommended development setup uses two VS Code windows:
+
+### Backend
+
+```text
+engine_backend/
+```
+
+Run:
+
+```text
+Redis
+FastAPI
+Celery
+```
+
+### Frontend
+
+```text
+diagnosis_the_car/
+```
+
+Run:
+
+```bash
+flutter run -d chrome
+```
+
+---
+
+# 📈 Future Improvements
+
+Potential future enhancements include:
+
+* 🔊 Advanced audio preprocessing
+* 🎵 Spectrogram-based feature extraction
+* 🧠 Improved CNN/Deep Learning architecture
+* 📊 Confidence scores
+* 🩺 More detailed diagnostic explanations
+* 🚘 Vehicle make/model support
+* 📱 Production Android/iOS deployment
+* 🔐 User authentication
+* ☁️ Cloud deployment
+* 📦 Docker-based deployment
+* 🗄️ Persistent production database
+* 📈 Analytics dashboard
+* 🔔 Diagnostic notifications
+* 🧪 Expanded automated testing
+* 🚀 CI/CD pipeline
+
+---
+
+# ⚠️ Disclaimer
+
+Diagnosis The Car is an **AI-assisted engine sound analysis system** intended for research, development, and diagnostic assistance.
+
+AI predictions should not be considered a definitive mechanical diagnosis. Vehicle owners should consult a qualified automotive technician for professional inspection and repair decisions.
+
+---
+
+# 👨‍💻 Development
+
+Built as an AI + mobile + backend engineering project combining:
+
+```text
+Flutter
+   +
+FastAPI
+   +
+Celery
+   +
+Redis
+   +
+TensorFlow
+   +
+CNN
+```
+
+---
+
+# 📄 License
+
+Add your preferred open-source license before distributing the project publicly.
+
+For example:
+
+```text
+MIT License
+```
+
+---
+
+## ⭐ Project Status
+
+**Development / Prototype**
+
+The core architecture supports:
+
+* Flutter client
+* FastAPI REST API
+* Redis job queue
+* Celery background processing
+* CNN-based engine sound analysis
+* Asynchronous result retrieval
+* Scan history
